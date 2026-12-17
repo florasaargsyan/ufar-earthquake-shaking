@@ -1,6 +1,8 @@
 # Predicting Community-Reported Earthquake Shaking
 
-UFAR Year 3 Computer Science machine learning project. It estimates the highest community-reported shaking for each earthquake.
+This university project was completed for the Year 3 Computer Science Machine Learning course at the French University in Armenia (UFAR). It estimates the highest community-reported shaking for each earthquake.
+
+The project supervisors are **Varazdat Avetisyan** and **Varujan Baghdasaryan**.
 
 ## Open the project
 
