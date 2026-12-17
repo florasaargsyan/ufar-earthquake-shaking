@@ -1,35 +1,27 @@
 # Predicting Community-Reported Earthquake Shaking
 
-UFAR Year 3 Computer Science machine learning project. The project estimates an earthquake's maximum reported Community Decimal Intensity (CDI). The classifier predicts whether CDI reaches level IV. The regressor predicts the numeric CDI.
+UFAR Year 3 Computer Science machine learning project. It estimates the highest community-reported shaking for each earthquake.
 
-[Open the executed Jupyter notebook](UFAR_Earthquake_Colab.ipynb) · [Open the notebook in Google Colab](https://colab.research.google.com/drive/1F0EItTTBtL4JUitwnIc6uGEr9Cwayss2)
+## Open the project
 
-## Data and method
+[Open the executed notebook in Google Colab](https://colab.research.google.com/drive/1F0EItTTBtL4JUitwnIc6uGEr9Cwayss2) or [view the Jupyter notebook on GitHub](UFAR_Earthquake_Colab.ipynb).
 
-Playwright captured data loaded by the interactive USGS, GHSL and SoilGrids websites. USGS supplies the earthquake catalog and reported shaking labels. GHSL and SoilGrids provide settlement and soil information matched by location. The clean shaking dataset contains 9,571 earthquakes with valid intensity and at least five reports.
+**For the defense, open the Colab notebook and select Model Selection and Final Results in the sidebar.** The plots and tables are already saved. No files need to be uploaded to view them.
 
-The models use earthquake measurements as predictors. Community-reported intensity is the outcome, and the report count determines study eligibility. Model selection uses earlier chronological validation folds. A separate appendix studies which earthquakes are likely to receive enough reports.
+## Data and results
 
-## Results
+The project uses earthquake records from USGS, settlement data from the European Commission's GHSL, and soil data from ISRIC SoilGrids. Playwright captured the records loaded by the interactive websites. The main study includes 9,571 earthquakes with valid shaking intensity and at least five public reports.
 
-| Task | Magnitude-only baseline | Selected model |
+| Task | Magnitude only | Selected model |
 | --- | ---: | ---: |
 | Classification ROC-AUC | 0.828 | 0.860 with Random Forest |
 | Classification F1 | 0.613 | 0.640 with Random Forest |
-| Regression MAE in CDI points | 0.756 | 0.659 with Ridge |
+| Regression mean absolute error | 0.756 CDI points | 0.659 CDI points with Ridge |
 
-These results use the same 422 later earthquakes. The benchmark was examined in earlier project versions. All 139 code cells ran in Google Colab, including the Joblib checks that reproduced the benchmark predictions. Because the study requires at least five community reports, it describes well-reported events. The model estimates event-level reported shaking, and some catalog measurements may have been revised after detection.
+The models were chosen on earlier validation data and compared on the same 422 later earthquakes. Previous project versions examined those later events. The shaking models use earthquake measurements as inputs. The reported intensity provides the target, and the reporting appendix studies which events are likely to receive enough reports.
 
-## Run the notebook
+## Rerun if needed
 
-### Google Colab
+**Google Colab.** Open the notebook with the Google account that has access to the project files. Click **Run all** and approve the Drive connection if prompted. The setup uses the project ZIP already saved in the owner's My Drive.
 
-Open the Colab link using the Google account that owns or has access to the notebook and project ZIP. Run **Google Colab Setup** first, approve Drive access, then choose **Runtime → Run all**. The setup reads the original ZIP from My Drive.
-
-### Local Jupyter
-
-1. Download or clone this repository.
-2. Download the 10 `project-files-*.zip` archives and **extract all of them into the repository root**, alongside the notebook. The archives contain complementary files and their folders are meant to merge. This supplies the datasets, browser evidence, collector scripts, figures, technical report, presentation, and saved models.
-3. From that folder, install the packages with `python -m pip install -r requirements.txt`. Open the notebook in Jupyter and run all cells. The Colab-only setup is skipped locally.
-
-The notebook reproduces the analysis from captured data. It does not need to scrape live sites during normal execution.
+**Local Jupyter.** Download and extract the [single project bundle from Google Drive](https://drive.google.com/file/d/16fyWKXyGzTTGAEVDZkASiDFp3NbIBwxk/view?usp=sharing). Put the current GitHub notebook alongside the extracted `requirements.txt` and `data` folder. From that folder, install the dependencies with `python -m pip install -r requirements.txt` and open the notebook. The bundle contains the datasets, browser evidence, technical report, presentation and Joblib models.
